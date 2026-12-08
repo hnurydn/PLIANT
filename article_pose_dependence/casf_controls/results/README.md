@@ -93,6 +93,27 @@ folder. No claim in the paper changes: both pose-blind arms still rank libraries
 almost identically regardless of pocket, and their specificity indices still sit
 at chance.
 
+We tried to account for that 0.001 and could not. The obvious candidate was the
+DUD-E store: the Baseline arm's store was rebuilt twice (Note S2), so an earlier
+build might have produced the first numbers. The arm was therefore re-run
+against all three builds that survive on the cluster:
+
+| DUD-E store | own | foreign | rank corr. | specificity | distance from the first values |
+|---|---|---|---|---|---|
+| `lmdb_dude_pdbfixed_cafix` (used here) | 0.9126 | 0.9141 | +0.9526 | 0.5107 | **0.0040** |
+| `lmdb_dude_pdbfixed` (intermediate build) | 0.9096 | 0.9094 | +0.9507 | 0.5144 | 0.0147 |
+| `lmdb_dude` (raw) | 0.6625 | 0.6369 | +0.4372 | 0.4962 | 1.0613 |
+
+The intermediate build is not closer to the first values but roughly four times
+further away, so it does not explain them. **Which run produced
+0.913 / 0.915 / +0.954 / 0.512 is not known.** The store used here is both the
+one the paper describes and the closest of the three, and it is the one that
+produced the files in this folder — which is why the table follows it.
+
+The third row also confirms the warning below from the other direction: read
+with the raw store, the same checkpoint scores 0.66 instead of 0.91, and
+nothing in the run reports an error.
+
 > **Store–module pairing must not be changed.** The Baseline arm reads the
 > 20-dimensional BLOSUM store `lmdb_dude_pdbfixed_cafix`, the ESM arm reads
 > `lmdb_dude_esm_cafix`. Passing the wrong store does not raise an error:
