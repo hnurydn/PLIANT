@@ -58,3 +58,6 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# İstisna: makalenin türetilmiş per-complex çıktıları (küçük, eğitim verisi değil)
+!pliant_hibit2026/results/*.npz
