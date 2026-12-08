@@ -55,17 +55,47 @@ The values quoted in Section 3.2 come from the `ESM_VG+GN` entries: affinity
 pass. For the pose-blind arms `rho_vs_rmsd` is `null` because all 38 poses tie,
 which is again the negative control.
 
-## `pocket_swap_kinase/` — PLIANT's pocket-swap control
+## `pocket_swap_kinase/` — the pocket-swap control, all three arms
 
-`byer0_700k_<library>_<pocket>.csv`, 7 x 7 = 49 files over the kinases abl1,
-akt1, kpcb, met, mk01, src and vgfr2 (Section S7.3). Columns: `etiket` (1 =
-active, 0 = decoy), `nat` (heavy-atom count), `skor` (predicted affinity).
-A file where library and pocket match is the own-pocket condition.
+`<arm>_<library>_<pocket>.csv`, 7 x 7 = 49 files per arm over the kinases abl1,
+akt1, kpcb, met, mk01, src and vgfr2 (Section S6.3), 147 files in total.
+Columns: `etiket` (1 = active, 0 = decoy), `nat` (heavy-atom count), `skor`
+(predicted affinity). A file where library and pocket match is the own-pocket
+condition.
 
-These give the PLIANT row of Table 7: own-pocket AUROC 0.467, foreign-pocket
-0.520, rank correlation +0.136, specificity index 0.449.
+| arm prefix | manuscript variant | Table 7 row |
+|---|---|---|
+| `byer0_700k` | PLIANT | 0.467 / 0.520 / +0.136 / 0.449 |
+| `abl1_p0_700k` | PLIANT-Baseline | 0.913 / 0.914 / +0.953 / 0.511 |
+| `abl2_p0_700k` | PLIANT-ESM | 0.910 / 0.907 / +0.963 / 0.513 |
 
-> **The two pose-blind rows of Table 7 are not in this folder.** They were
-> produced on a different machine, which was unreachable when this package was
-> assembled, and no copy exists on the cluster that holds everything else here.
-> They should be added before the package is considered complete.
+All three rows of Table 7 are reproducible from these files: own-pocket AUROC,
+foreign-pocket AUROC, mean Spearman correlation between the two score vectors a
+model assigns to the same library in two pockets, and the Mann-Whitney
+specificity index, averaged over ordered pocket pairs (Section S6.3).
+
+### Provenance of the two pose-blind arms
+
+These two arms were measured on 2026-12-08, later than the rest of this package.
+When the package was assembled, no output file for them existed on any machine
+we hold, so the published values could not be traced to a producing run. They
+were therefore re-measured with the same script that produced the PLIANT arm
+(`capraz_uyum.py`, launched by `cepte/sb_capraz_abl.sh`), changing only the
+model module and the DUD-E store, both taken verbatim from the project's own
+ablation launcher.
+
+The re-measurement reproduced **PLIANT-ESM exactly**, in all four values. For
+**PLIANT-Baseline** it gave 0.913 / 0.914 / +0.953 / 0.511 against the values
+first submitted, 0.913 / 0.915 / +0.954 / 0.512 — a difference of about 0.001
+in three of the four. The manuscript was updated to the values these files
+produce, so that every number in Table 7 now matches an output file in this
+folder. No claim in the paper changes: both pose-blind arms still rank libraries
+almost identically regardless of pocket, and their specificity indices still sit
+at chance.
+
+> **Store–module pairing must not be changed.** The Baseline arm reads the
+> 20-dimensional BLOSUM store `lmdb_dude_pdbfixed_cafix`, the ESM arm reads
+> `lmdb_dude_esm_cafix`. Passing the wrong store does not raise an error:
+> `chemutils` silently pads or truncates the residue features, and the model
+> returns numbers that look plausible and are wrong. The α-carbon correction
+> behind the `cafix` stores is described in Note S2.

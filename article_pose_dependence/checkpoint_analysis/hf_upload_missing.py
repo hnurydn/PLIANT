@@ -39,7 +39,8 @@ try:
 except Exception:
     FAST = False
 
-from huggingface_hub import HfApi
+# huggingface_hub is imported only when an upload is actually about to happen,
+# so that --dry-run runs anywhere, including a machine without the library.
 
 TOKEN = os.environ.get("HF_TOKEN")
 REPO = "hnurydn/PLANET-datasets"
@@ -145,6 +146,8 @@ def main():
     if n != beklenen:
         log("WARNING: %d of %d expected files were missing on this machine; "
             "uploading the rest anyway." % (beklenen - n, beklenen))
+
+    from huggingface_hub import HfApi
 
     log("START upload  hf_transfer=%s" % FAST)
     HfApi(token=TOKEN).upload_folder(
