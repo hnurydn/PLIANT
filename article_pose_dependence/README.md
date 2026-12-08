@@ -28,19 +28,25 @@ Filenames here predate the current naming. The manuscript's names map as:
 
 | Manuscript | Here |
 |---|---|
-| **PLIANT** | `v4_Projection` (also `ESM_VG_Contrastive_v4_Projection`) |
+| **PLIANT** | `ESM_VG` |
 | **PLIANT-ESM** | `ESM_UW` |
-| **PLIANT-Baseline** | `noESM_noUW` / `baseline` |
+| **PLIANT-Baseline** | `NoESM_NoUW` / `baseline` |
 
 A `+GN` suffix marks the gate-input-normalized variants. The same mapping is
 given as Table S3 of the Supporting Information.
+
+The folder's CSVs also carry further variants — `v4_Projection`, the
+`ESM_VG_Contrastive_v2_*` family, `ESM_NoUW`, `noESM_UW` — which were explored
+during development but are **not** among the manuscript's three. They are kept
+because the Wilcoxon analyses were run over the whole set; do not read them as
+PLIANT.
 
 ## Contents
 
 | Folder | Manuscript section | What it does |
 |---|---|---|
 | [`pose_perturbation/`](pose_perturbation/) | §2.5, §3.2 | RDKit rigid-body pose perturbation calibrated to a target RMSD via binary search, and GPU evaluation of 3 model variants across 5 RMSD bins |
-| [`casf_controls/`](casf_controls/) | §3.2, §3.5 | The three CASF-2016 control measurements: in-pocket ranking with the placement control (`eval_fixed_placement.py`, Table 1 Panel B), pose ranking of crystal against perturbed poses (`eval_fixed_poserank.py`), and the per-example prediction dump behind the pocket-specificity and enrichment analysis (`probe_pocket_ef.py`). Each carries a built-in negative control: the pose-blind variants must return identical scores, and the script reports whether they do |
+| [`casf_controls/`](casf_controls/) | §3.2, §3.5 | The three CASF-2016 control measurements: in-pocket ranking with the placement control (`eval_fixed_placement.py`, Table 1 Panel B), pose ranking of crystal against perturbed poses (`eval_fixed_poserank.py`), and the per-example prediction dump behind the pocket-specificity and enrichment analysis (`probe_pocket_ef.py`). Each carries a built-in negative control: the pose-blind variants must return identical scores, and the script reports whether they do | Outputs and their layout: [](casf_controls/results/) |
 | [`checkpoint_analysis/`](checkpoint_analysis/) | §2.3, §3.3 | Reconstructs per-checkpoint test-metric trajectories directly from WandB training logs (no extra GPU compute) |
 | [`seed_robustness/`](seed_robustness/) | §2.3, §3.3 | Seeded re-training scripts (3 seeds) for the three variants, and their Slurm launchers |
 | [`statistical_analysis/`](statistical_analysis/) | §2.4, §3.1 | Per-target one-sided Wilcoxon signed-rank analysis on DUD-E (101 targets) and LIT-PCBA (15 targets), for both "centered" and "original" (non-recentered) ligand-pose preprocessing |
