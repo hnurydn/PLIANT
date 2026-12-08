@@ -11,9 +11,25 @@ same ligand. The aim is to stop a model from reaching a high benchmark score
 through ligand-only cues such as molecular size, and to make the predicted
 affinity respond to the ligand pose.
 
-> This repository contains **code only**. Trained weights (`PLANET.iter-*`),
-> large intermediate data and logs are excluded via `.gitignore` and hosted
-> separately (see **Data**).
+> Trained weights (`PLANET.iter-*`), large intermediate data and logs are
+> excluded via `.gitignore` and hosted separately (see **Data**). Apart from
+> those, the repository holds code plus the small derived prediction outputs
+> behind the reported numbers.
+
+## The journal manuscript
+
+The manuscript submitted to the *Journal of Chemical Information and Modeling*
+reports **two training generations**, and they live in different folders here:
+
+| Generation | Training decoys | Steps | Folder |
+|---|---|---|---|
+| first | outside the pocket | 1.9M / 2.4M | [`article_pose_dependence/`](article_pose_dependence/) |
+| second | inside the pocket | 700k | [`pliant_hibit2026/`](pliant_hibit2026/) |
+
+Each folder's README maps its contents onto sections of the manuscript. Note
+that the variant names below are the second generation's; the first generation's
+code uses older identifiers, and `article_pose_dependence/README.md` gives that
+mapping.
 
 ## Relation to PLANET
 
@@ -41,9 +57,10 @@ cases are labelled separately wherever they appear.
 
 **PLIANT is the proposed model; the other two are ablations of it, not extensions.**
 All three share the training set, protocol, losses, uncertainty-based task
-weighting and random seed, and all reported values come from matched 700k-step
-checkpoints. They differ only in the protein representation and the pose-aware
-components:
+weighting and random seed, and the values reported for this generation come from
+matched 700k-step checkpoints. (The manuscript's first generation is a separate
+set of runs at 1.9M and 2.4M steps; the two are never compared with each other.)
+They differ only in the protein representation and the pose-aware components:
 
 | Variant | Protein representation | Pose-aware components | Model module | Checkpoint |
 |---|---|---|---|---|
@@ -95,8 +112,11 @@ it is hosted as a dataset on **Hugging Face**:
 | `lmdb_planet_v3/` | v2 + precomputed ChemBERTa ligand embeddings | in progress |
 
 The PLIANT variants use separate LMDBs in which every non-binding molecule has
-been placed inside the pocket; these are not the LMDBs listed above and will be
-documented together with the reproducibility package.
+been placed inside the pocket; these are not the LMDBs listed above. The code
+that builds them is in
+[`pliant_hibit2026/decoys/`](pliant_hibit2026/decoys/) (`place_decoys.py`,
+`inpocket_placement.py`, `build_inpocket_lmdb.py`), so they are reproducible
+from the original PDBbind complexes and decoy molecules.
 
 To clone (a login via `huggingface-cli login` is required first):
 
