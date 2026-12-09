@@ -103,7 +103,7 @@ the docking-power and pose-margin results measure.
 Training/evaluation data (LMDB) is large and is not stored in this repository;
 it is hosted as a dataset on **Hugging Face**:
 
-🤗 **https://huggingface.co/datasets/hnurydn/PLANET-datasets**
+🤗 **https://huggingface.co/datasets/hnurydn/PLIANT-datasets**
 
 | Subfolder | Description | Size |
 |---|---|---|
@@ -121,13 +121,13 @@ from the original PDBbind complexes and decoy molecules.
 To clone (a login via `huggingface-cli login` is required first):
 
 ```bash
-git clone https://huggingface.co/datasets/hnurydn/PLANET-datasets
+git clone https://huggingface.co/datasets/hnurydn/PLIANT-datasets
 ```
 
 or to download a single subfolder:
 
 ```bash
-huggingface-cli download hnurydn/PLANET-datasets --repo-type dataset \
+huggingface-cli download hnurydn/PLIANT-datasets --repo-type dataset \
   --include "lmdb_planet_v2/*" --local-dir datasets/pdbbind2020
 ```
 

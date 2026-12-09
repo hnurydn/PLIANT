@@ -5,7 +5,7 @@ journal manuscript built on top of the PLANET thesis project (submitted to
 *Journal of Chemical Information and Modeling*, JCIM). It is a sub-project of
 the main [PLANET-thesis](../) repository and reuses its model definitions,
 training pipeline, and datasets (see top-level [README](../README.md) and
-the [Hugging Face dataset](https://huggingface.co/datasets/hnurydn/PLANET-datasets)).
+the [Hugging Face dataset](https://huggingface.co/datasets/hnurydn/PLIANT-datasets)).
 
 ## Scope: this folder is one of two
 
@@ -89,16 +89,29 @@ Same conda environment as the main repo (`pocketgen`), plus:
   and publicly available from their original sources; not redistributed.
 - The base LMDB training/test datasets (`lmdb_planet/`, `lmdb_planet_v2/`,
   ~34 GB) live in the [Hugging Face dataset
-  repo](https://huggingface.co/datasets/hnurydn/PLANET-datasets), not here.
-- Trained model checkpoints (step 1,900,000, one per model variant, ~297 MB
-  total) used to produce `pose_perturbation_eval_results.csv` and the
-  WandB-derived curves are not stored in this Git repo (binary weights
+  repo](https://huggingface.co/datasets/hnurydn/PLIANT-datasets), not here.
+- Trained model checkpoints are not stored in this Git repo (binary weights
   belong on Hugging Face per this project's convention — see top-level
   [README](../README.md)). They are archived at
-  https://huggingface.co/datasets/hnurydn/PLANET-datasets under
-  `checkpoints_article_pose_dependence/`. The staging/upload script used to
-  produce that archive is
-  [`checkpoint_analysis/hf_upload_checkpoints.py`](checkpoint_analysis/hf_upload_checkpoints.py).
+  https://huggingface.co/datasets/hnurydn/PLIANT-datasets under
+  `checkpoints_article_pose_dependence/`, laid out as:
+
+  | Folder | Files | What they are |
+  |---|---|---|
+  | (root) | 11 | The earlier study's ten-variant set, single runs at step 1,900,000. Table S1, and Panel A of Table 1 for the three that carry forward |
+  | `out_of_pocket_seeds/` | 6 | Seeds 123 and 456 of the three unnormalized variants at 1,900,000. Table 2 |
+  | `out_of_pocket_gn/` | 18 | The normalized (+GN) set: 3 architectures x 3 seeds x 2 checkpoints (1,900,000 and 2,400,000). Table 1 Panel B, Table 3 |
+  | `in_pocket_700k/` | 9 | The in-pocket generation at 700,000, all three seeds. Tables 4-7 |
+
+  `MANIFEST.json` in that folder records, for every file, its md5, byte count,
+  training step, the manuscript section it belongs to, and the original path on
+  the training cluster.
+
+  Two scripts produced the archive: the root files by
+  [`checkpoint_analysis/hf_upload_checkpoints.py`](checkpoint_analysis/hf_upload_checkpoints.py),
+  and everything else by
+  [`checkpoint_analysis/hf_upload_archive.py`](checkpoint_analysis/hf_upload_archive.py),
+  which also writes the manifest.
 
 ## Notes on script provenance
 

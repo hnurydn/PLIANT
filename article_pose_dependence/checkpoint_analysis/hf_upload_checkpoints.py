@@ -29,7 +29,10 @@ PLANET_ROOT = os.environ.get("PLANET_ROOT", ".")  # root of the cloned repo / da
 
 
 TOKEN = os.environ.get("HF_TOKEN")
-REPO = "hnurydn/PLANET-datasets"
+# NOTE: this repo was renamed to PLIANT-datasets to match the project
+# name; Hugging Face redirects the old URL. This script ran against
+# the old name in May 2026.
+REPO = "hnurydn/PLIANT-datasets"
 PATH_IN_REPO = "checkpoints_article_pose_dependence"
 
 BASE = PLANET_ROOT
