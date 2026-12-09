@@ -1,0 +1,5 @@
+model,pearson_r,ci_lower,ci_upper
+NoESM_NoUW_baseline,0.7449,0.6847,0.7999
+ESM_UW,0.7688,0.7146,0.8172
+ESM_VG,0.8100,0.7601,0.8525
+v4_Projection,0.7370,0.6736,0.7909

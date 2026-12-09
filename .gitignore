@@ -61,3 +61,8 @@ Thumbs.db
 
 # İstisna: makalenin türetilmiş per-complex çıktıları (küçük, eğitim verisi değil)
 !pliant_hibit2026/results/*.npz
+
+# === Istisna: figur girdileri ===
+# Figure 5 ve Figure S4'u yeniden uretmek icin gerekli iki kucuk dizi dosyasi
+# (373 KB + 840 KB). Buyuk veri kurali disinda tutuluyor.
+!article_pose_dependence/figures/inputs/*.npz

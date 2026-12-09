@@ -50,7 +50,7 @@ PLIANT.
 | [`checkpoint_analysis/`](checkpoint_analysis/) | §2.3, §3.3 | Reconstructs per-checkpoint test-metric trajectories directly from WandB training logs (no extra GPU compute) |
 | [`seed_robustness/`](seed_robustness/) | §2.3, §3.3 | Seeded re-training scripts (3 seeds) for the three variants, and their Slurm launchers |
 | [`statistical_analysis/`](statistical_analysis/) | §2.4, §3.1 | Per-target one-sided Wilcoxon signed-rank analysis on DUD-E (101 targets) and LIT-PCBA (15 targets), for both "centered" and "original" (non-recentered) ligand-pose preprocessing |
-| [`figures/`](figures/) | all manuscript and SI figures | Figure generation, and the JCIM Table-of-Contents graphic (`toc_graphic.tiff`, 8.25 x 4.45 cm at 300 dpi, the maximum area the ACS *Guidelines for Table of Contents/Abstract Graphics* allow) |
+| [`figures/`](figures/) | all manuscript and SI figures | One script per figure, with the inputs each reads listed in [`figures/README.md`](figures/README.md); re-running them reproduces all eleven committed PNGs byte for byte. Includes the JCIM Table-of-Contents graphic (`toc_graphic.tiff`, 8.25 x 4.45 cm at 300 dpi, the maximum area the ACS *Guidelines for Table of Contents/Abstract Graphics* allow) |
 
 > ⚠️ **Centering trap.** The screening evaluations exist in a "centered" and a
 > non-centered form. The manuscript uses the **non-centered** one. Recentering
